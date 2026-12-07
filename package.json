@@ -1,0 +1,9 @@
+{
+  "name": "recursive-dungeon-defense",
+  "version": "1.0.0",
+  "description": "Обсадата на хранилището — рекурсивно изследване на подземие с tower defense механики",
+  "scripts": {
+    "test": "node tests/engine.test.js"
+  },
+  "license": "MIT"
+}

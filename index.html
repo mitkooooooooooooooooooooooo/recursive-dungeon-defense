@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обсадата на хранилището — Recursive Dungeon Defense</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp">ПЛАН ЗА ОТБРАНА · ЛИСТ 07</span>
+      <h1>Обсадата на хранилището</h1>
+      <p>Плъхове и бръмбари търсят път до сиренето. Рекурсията мисли вместо тях — ти строиш капаните.</p>
+    </div>
+    <div class="threat" id="threat"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="column">
+      <section class="card">
+        <h2><span>01</span> Подземие</h2>
+        <div class="levels" id="levels"></div>
+        <button class="btn ghost wide" id="generate">🎲 Генерирай нов лабиринт</button>
+        <p class="note" id="levelDesc"></p>
+      </section>
+
+      <section class="card">
+        <h2><span>02</span> Вълна</h2>
+        <div class="seg" id="waves"></div>
+        <p class="note" id="waveDesc"></p>
+      </section>
+
+      <section class="card">
+        <h2><span>03</span> Строене</h2>
+        <div class="gold-row">
+          <span>Злато</span>
+          <b id="gold"></b>
+        </div>
+        <div class="tools" id="tools"></div>
+        <button class="btn ghost wide" id="clearTowers">Махни всички кули</button>
+        <p class="note">Кликни върху свободна клетка. Не можеш да зазидаш пътя изцяло — всяко създание трябва да има поне един път до хранилището.</p>
+      </section>
+
+      <section class="card">
+        <h2><span>04</span> Легенда</h2>
+        <div class="legend" id="legend"></div>
+      </section>
+    </aside>
+
+    <section class="column center">
+      <div class="controls">
+        <button class="btn" id="btnTrace">👣 Проследи DFS</button>
+        <button class="btn" id="btnAll">🧭 Всички маршрути</button>
+        <button class="btn" id="btnBest">⭐ Оптимален</button>
+        <button class="btn hot" id="btnWave">⚔ Пусни вълната</button>
+        <button class="btn ghost" id="btnStop">■ Стоп</button>
+        <label class="speed">Скорост <input type="range" id="speed" min="1" max="5" value="3"></label>
+      </div>
+
+      <div class="board-frame">
+        <div class="axis axis-top" id="axisTop"></div>
+        <div class="axis axis-left" id="axisLeft"></div>
+        <div class="board" id="board">
+          <div class="cells" id="cells"></div>
+          <svg class="overlay" id="overlay"></svg>
+          <div class="fx" id="fx"></div>
+          <div class="sprite" id="sprite"><span class="sprite-icon"></span><i class="sprite-hp"><b></b></i></div>
+        </div>
+      </div>
+
+      <div class="ticker" id="ticker"></div>
+
+      <section class="card">
+        <h2><span>05</span> Маршрути <small id="routeMeta"></small></h2>
+        <div class="route-tools">
+          <label><input type="checkbox" id="showAll"> Покажи всички на картата</label>
+        </div>
+        <div class="routes" id="routes">
+          <p class="empty">Натисни „Всички маршрути“, за да стартираш пълното рекурсивно изследване.</p>
+        </div>
+      </section>
+    </section>
+
+    <aside class="column">
+      <section class="card">
+        <h2><span>06</span> Инвентар</h2>
+        <div id="inventory"></div>
+      </section>
+
+      <section class="card">
+        <h2><span>07</span> Call stack</h2>
+        <ol class="stack" id="stack"><li class="empty">Празен — стартирай „Проследи DFS“.</li></ol>
+      </section>
+
+      <section class="card">
+        <h2><span>08</span> Оптимален маршрут</h2>
+        <div id="optimal"><p class="empty">Още няма изчисление.</p></div>
+      </section>
+
+      <section class="card">
+        <h2><span>09</span> Производителност</h2>
+        <div id="stats"><p class="empty">Статистиката се появява след „Всички маршрути“.</p></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/dungeons.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
